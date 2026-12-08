@@ -18,8 +18,11 @@ This reference documents verified runtime facts for OpenAI Dots so workflows nev
    - Subagents can be dispatched in parallel and accept explicit model & reasoning-effort parameters when available.
    - Total creation cap, hard parallel cap, and nested subagent support are unverified across all environments—keep active concurrent subagents bounded (`<= 6` per wave) and keep subagents single-level (no nested subagent spawning).
    - Retained subagent conversation history does NOT guarantee the underlying process or cloud state is still alive.
-4. **Cloud persistence vs idle cleanup**: Cloud Computer files and browser state persist across runs, but exact idle-cleanup windows and environment-reset retention are unspecified. Never treat Cloud Computer local disk as your sole durable store—sync checkpoints externally to Space, Google Drive, or Git branches.
-5. **Optimistic concurrency instead of cross-tool locks**: There is no cross-tool locking mechanism. Guard shared writes using native version/content checks:
+4. **Cloud Computer terminal & sandbox quirks (verified in practice)**:
+   - **Private GitHub repos over HTTPS**: Cloud Computer terminal lacks interactive credential prompts and fails private HTTPS `git clone`/`fetch` with exit code `128` (`terminal prompts disabled`). Fetch private repo files via the authorized GitHub connector (verifying blob SHAs) and stage them into the sandbox when running checks.
+   - **Read-only sandbox `TMPDIR`**: In restricted or read-only subagent sandboxes, Python `tempfile` / `unittest` may fail with `FileNotFoundError: No usable temporary directory found`. Run verification inside an explicitly created writable temp directory (e.g., setting `TMPDIR` to a scratch folder and cleaning up afterward).
+5. **Cloud persistence vs idle cleanup**: Cloud Computer files and browser state persist across runs, but exact idle-cleanup windows and environment-reset retention are unspecified. Never treat Cloud Computer local disk as your sole durable store—sync checkpoints externally to Space, Google Drive, or Git branches.
+6. **Optimistic concurrency instead of cross-tool locks**: There is no cross-tool locking mechanism. Guard shared writes using native version/content checks:
    - Space partial edits: match original content before applying.
    - Library replacements: check current version.
    - Google Docs writes: enforce version consistency.
