@@ -37,7 +37,7 @@ Dots allows specifying available models and reasoning effort when dispatching su
 - `references/principles.md` — 24 engineering principles (core, architecture, verification, delegation).
 - `references/dots-tools.md` — Verified Dots tool limits, Space 128-block / 256 KiB read cap, and CAS/SHA rules.
 - `references/workflows/help-status.md` — `help`, `status`, and `doctor` environment probe.
-- `references/workflows/communicate.md` — `bro` (plain language) and `unslop` (prose cleanup).
+- `references/workflows/communicate.md` — `bro` (plain language), `man` (speechless self-audit), and `unslop` (prose cleanup).
 - `references/workflows/sharpen.md` — `sharpen` and `reframe`.
 - `references/workflows/architect.md` — `arch` and `plan`.
 - `references/workflows/interrogate.md` — `interrogate` and `review`.

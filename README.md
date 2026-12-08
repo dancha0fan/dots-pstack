@@ -25,7 +25,7 @@
 | 命令 | 作用 | 说明文档 |
 | --- | --- | --- |
 | `pstack help` / `status` / `doctor` | 命令速查、只读进度查看、环境自检 | [`help-status.md`](dots-pstack/references/workflows/help-status.md) |
-| `pstack bro` / `unslop` | 零废话大白话翻译 / 清理 AI 腔调 | [`communicate.md`](dots-pstack/references/workflows/communicate.md) |
+| `pstack bro` / `man` / `unslop` | 大白话翻译 / 无语自省纠偏 / 清理 AI 腔调 | [`communicate.md`](dots-pstack/references/workflows/communicate.md) |
 | `pstack sharpen` / `reframe` | 打磨模糊想法成可验收指令 / 术语对齐 | [`sharpen.md`](dots-pstack/references/workflows/sharpen.md) |
 | `pstack arch` / `plan` | 先定数据结构与边界，再写逻辑或路线图 | [`architect.md`](dots-pstack/references/workflows/architect.md) |
 | `pstack interrogate` / `review` | 多视角对抗式代码与方案审查（只报实证） | [`interrogate.md`](dots-pstack/references/workflows/interrogate.md) |

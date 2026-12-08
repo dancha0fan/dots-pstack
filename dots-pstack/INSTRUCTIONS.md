@@ -23,7 +23,7 @@ Dots does not auto-load `INDEX.md` or `TASKS.md` by filename. On any engineering
 ## v0.1 Command Map
 
 - `help` / `status` / `doctor` -> `references/workflows/help-status.md`
-- `bro` / `unslop` -> `references/workflows/communicate.md`
+- `bro` / `man` / `unslop` -> `references/workflows/communicate.md`
 - `sharpen` / `reframe` -> `references/workflows/sharpen.md`
 - `arch` / `plan` -> `references/workflows/architect.md`
 - `interrogate` / `review` -> `references/workflows/interrogate.md`
