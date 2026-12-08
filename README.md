@@ -33,6 +33,10 @@
 | `pstack tdd` | 先写必败复现测试，再用最小改动修绿 | [`tdd.md`](dots-pstack/references/workflows/tdd.md) |
 | `pstack pause` / `resume` | 原子暂停、增量防清盘存档与跨会话冷启动续接 | [`checkpoint.md`](dots-pstack/references/workflows/checkpoint.md) |
 
+### 中文顺手别名
+
+支持直接语音或打字触发：`讨论一下`（`sharpen`）、`审查`（`interrogate`）、`影响范围`（`blast-radius`）、`说人话`（`bro`）、`跑偏了` / `无语了`（`man`）、`去味`（`unslop`）、`先定架子`（`arch`）、`先写测试`（`tdd`）、`暂停存档` / `接着干`（`pause` / `resume`）。
+
 ## 本地校验与验收
 
 - 静态结构与防泄漏校验：`python3 tools/validate.py`

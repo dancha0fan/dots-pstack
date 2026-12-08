@@ -11,7 +11,7 @@ Execute immediately with **zero tool calls**:
 
 Speechless check ("Man, what can I say") when the previous reply went off the rails, over-engineered a tiny fix, missed the real question, or looped on a dead-end premise. Execute immediately with **zero tool calls** and **zero customer-service apologies**:
 1. Coldly self-audit the previous turn: pinpoint what actually went wrong (over-engineering, missed question, dead-end premise, or filler).
-2. Own the miss in one candid peer sentence—no canned "I apologize for the confusion".
+2. Own the miss in one candid peer sentence, no canned "I apologize for the confusion".
 3. Cut the detour and deliver the simplest direct answer or a clean `Attack the Premise` bailout pivot.
 
 ## `pstack unslop`

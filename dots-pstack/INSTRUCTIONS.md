@@ -32,3 +32,9 @@ Dots does not auto-load `INDEX.md` or `TASKS.md` by filename. On any engineering
 - `pause` / `resume` -> `references/workflows/checkpoint.md`
 - Design & engineering principles -> `references/principles.md`
 - Dots runtime & tool boundaries -> `references/dots-tools.md`
+
+## Chinese Aliases (中文顺手别名)
+
+- `讨论一下` -> `sharpen` | `审查` -> `interrogate` | `影响范围` -> `blast-radius`
+- `说人话` -> `bro` | `跑偏了` / `无语了` -> `man` | `去味` -> `unslop`
+- `先定架子` -> `arch` | `先写测试` -> `tdd` | `暂停存档` / `接着干` -> `pause` / `resume`
