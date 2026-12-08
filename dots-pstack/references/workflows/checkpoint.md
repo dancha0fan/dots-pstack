@@ -1,0 +1,21 @@
+# Anti-Wipe Checkpointing (`pause`, `resume`, Auto-Checkpoint)
+
+Because Dots cloud workspaces and subagent trees may be cleaned on idle—and retained subagent history does not mean the process is still alive—persistence MUST NOT wait for a manual `pause`.
+
+## 1. Incremental Auto-Checkpoint Rule
+
+After every completed atomic sub-step (or before dispatching a new wave of subagents):
+- Coordinator (single writer) updates the external checkpoint target (project `TASKS.md`, Space page with original-content check, Google Docs with version check, or Git branch with SHA check).
+- Never rely solely on Cloud Computer `/tmp` or local scratch files for long-running state.
+
+## 2. Explicit Pause (`pstack pause`)
+
+1. Stop at an atomic boundary (never leave half-committed edits).
+2. Read back the external checkpoint to confirm all 8 handover fields are saved:
+   - Task ID, Original Goal & Constraints, Current Progress, Artifact Paths & Versions/SHAs, Verified Evidence, Remaining Work, Next Atomic Step & Acceptance Check, Blockers / User Decisions.
+3. Report the exact checkpoint location so a brand-new Dots session can pick up cold.
+
+## 3. Cold-Start Resume (`pstack resume`)
+
+1. Read `AGENTS.md` and `TASKS.md` (or external handover page) first.
+2. Verify live repo/file state against recorded SHAs/versions before continuing—skip already-verified `[x]` steps and resume from the first unfinished step.
