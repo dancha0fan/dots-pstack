@@ -4,13 +4,14 @@ Because Dots cloud workspaces and subagent trees may be cleaned on idle—and re
 
 ## 1. Incremental Auto-Checkpoint Rule
 
-After every completed atomic sub-step (or before dispatching a new wave of subagents):
+Save an external checkpoint when a new usable artifact, verified result, or definite blocker appears, and before pausing or handing off work. Routine read-only steps may be batched between checkpoints during uninterrupted work.
+
 - Coordinator (single writer) updates the external checkpoint target (project `TASKS.md`, Space page with original-content check, Google Docs with version check, or Git branch with SHA check).
 - Never rely solely on Cloud Computer `/tmp` or local scratch files for long-running state.
 
 ## 2. Explicit Pause (`pstack pause`)
 
-1. Stop at an atomic boundary (never leave half-committed edits).
+1. Stop at an atomic boundary (never leave half-committed edits) and save an external checkpoint.
 2. Read back the external checkpoint to confirm all 8 handover fields are saved:
    - Task ID, Original Goal & Constraints, Current Progress, Artifact Paths & Versions/SHAs, Verified Evidence, Remaining Work, Next Atomic Step & Acceptance Check, Blockers / User Decisions.
 3. Report the exact checkpoint location so a brand-new Dots session can pick up cold.
