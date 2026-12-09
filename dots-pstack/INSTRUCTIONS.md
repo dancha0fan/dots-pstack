@@ -10,7 +10,7 @@ Dots does not auto-load `INDEX.md` or `TASKS.md` by filename. On any engineering
 
 ## Non-Negotiable Execution Rules
 
-1. **Coordinator talks and gates; subagents do heavy work**: Keep the main thread focused on user alignment, scoping, synthesis, and final delivery. Dispatch heavy reads, multi-lens reviews, or parallel research to subagents, specifying the highest available reasoning model/effort for architecture and review roles, and faster tiers for scoped reads.
+1. **Coordinator talks and gates; subagents do heavy work**: Keep the main thread focused on user alignment, scoping, synthesis, and final delivery. Dispatch heavy reads or parallel research to subagents, specifying the highest available reasoning model/effort for architecture and review roles, and faster tiers for scoped reads. Route `interrogate` and `review` using `references/workflows/interrogate.md`.
 2. **Single-writer + CAS discipline**: No cross-tool lock exists. Subagents MUST remain read-only or write only to isolated files/branches. Only the coordinator updates shared `TASKS.md` or handover pages (checking original content / version / GitHub SHA before overwriting).
 3. **Incremental anti-wipe checkpointing**: Cloud workspaces and subagent trees may be cleaned on idle. Persist progress, verified outputs, and next steps to external durable storage (Space page, Drive, or Git branch) after every atomic step, not only on manual `pause`.
 4. **Prove It Works (4-Tier Verification)**: Never claim a fix or check passes without real evidence:

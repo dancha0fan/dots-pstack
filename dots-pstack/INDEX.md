@@ -16,7 +16,7 @@ Dots allows specifying available models and reasoning effort when dispatching su
 | Role | When to Dispatch | Model & Effort Guidance | Write Scope |
 | --- | --- | --- | --- |
 | **Clarify / Architect** | Ambiguous requirements or cross-module boundaries (`arch`, `sharpen`) | High reasoning model & high effort | Read-only (returns spec/types) |
-| **Interrogate / Review** | Adversarial code, PR, or design stress test (`interrogate`, `blast-radius`) | High reasoning model (multi-lens or multi-model diversity) | Read-only (returns repro-proven findings) |
+| **Interrogate / Review** | Independent review passes as routed by `references/workflows/interrogate.md`, or downstream breakage proof (`blast-radius`) | High reasoning model (multi-lens or multi-model diversity) | Read-only (returns repro-proven findings) |
 | **Research** | External docs, library APIs, or repo history investigation | Fast/balanced model with web/GitHub read | Read-only (returns cited summary) |
 | **Execute / TDD** | Scoped implementation or failing-before/passing-after test slices (`tdd`) | Strong coding model | Isolated branch or dedicated slice file only |
 | **Maintain** | Checkpoint audit, backup/recovery path check (`pause`, `resume`) | Fast/balanced model | Reports gaps to coordinator; coordinator writes `TASKS.md` |

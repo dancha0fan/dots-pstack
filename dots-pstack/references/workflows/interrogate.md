@@ -2,13 +2,15 @@
 
 Adversarial stress test of a code diff, PR, or architectural design. **Report verified findings only; do not apply fixes during an interrogation.**
 
-Because Dots supports specifying available models and reasoning efforts when dispatching subagents, fan out 3 read-only subagent workers across distinct attack-surface lenses (using the strongest available reasoning models/efforts, bounded `<= 6` concurrent).
-
 ## Step 1: Frame the Intent Contract
 
 Restate the intended behavior contract in plain words from the user's request, commit messages, or design spec. Define the exact target scope.
 
-## Step 2: Attack Across Three Orthogonal Lenses
+## Step 2: Select and Apply Review Lenses
+
+- Select only the lenses relevant to the change by default. Review small, low-risk changes directly.
+- For materially cross-cutting changes involving permissions, concurrency, or multiple modules, apply a broader set of relevant lenses in independent passes. Delegate those passes to read-only subagents when authorized and available, using the strongest available reasoning settings and at most six concurrent workers.
+- Honor explicit coverage requests, including requests for all three lenses. When reviewing directly, cover each selected lens in a separate sequential pass.
 
 1. **Lens A — State, Lifecycle & Concurrency**: re-entrancy, out-of-order completion, idle-cleanup data loss, non-idempotent retries, and missing single-writer/CAS guards.
 2. **Lens B — Boundary, Input & Type Contracts**: malformed/empty/extreme inputs, injection/traversal edges, silent error swallowing, and unverified runtime assumptions.
