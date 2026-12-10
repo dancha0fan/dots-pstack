@@ -12,7 +12,7 @@ This reference documents verified runtime facts for OpenAI Dots so workflows nev
 
 ## 2. Verified Runtime Constraints
 
-1. **No automatic filename loading**: Unlike Codex (which auto-discovers `AGENTS.md` up to 32 KiB), Dots does NOT auto-load `INDEX.md` or `TASKS.md` just because those files exist. Always instruct Dots in Custom Instructions to read `INDEX.md` and `TASKS.md` explicitly at startup.
+1. **No automatic filename loading**: Unlike Codex (which auto-discovers `AGENTS.md` up to 32 KiB), Dots does NOT auto-load `INDEX.md` or `TASKS.md` just because those files exist. Use the explicit loading rules in `INSTRUCTIONS.md`; routine read-only lookups do not require a full startup.
 2. **Space page & context read limits**: Space page excerpts are capped at 128 blocks / 256 KiB per read, and read payloads are not guaranteed to stay in active context indefinitely across long sessions. Keep `INSTRUCTIONS.md` and `INDEX.md` modular and compact, and re-read target sections before editing.
 3. **Subagent lifecycle & model routing**:
    - Subagents can be dispatched in parallel and accept explicit model & reasoning-effort parameters when available.

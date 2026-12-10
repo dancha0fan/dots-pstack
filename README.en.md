@@ -8,10 +8,10 @@ An OpenAI Dots native adaptation (v0.1) of [`cursor/plugins/pstack`](https://git
 
 Porting Cursor or Gemini App skills verbatim into OpenAI Dots breaks on real runtime differences. `dots-pstack` addresses five verified constraints:
 
-1. **Explicit Startup Loading**: Unlike Codex (`AGENTS.md`), Dots does not auto-load `INDEX.md` or `TASKS.md` by filename. [`dots-pstack/INSTRUCTIONS.md`](dots-pstack/INSTRUCTIONS.md) stays compact (< 8 KiB) for Custom Instructions and explicitly instructs Dots to load `INDEX.md` and project `TASKS.md` at startup, respecting Space read limits (128 blocks / 256 KiB).
+1. **Explicit Startup Loading**: Unlike Codex (`AGENTS.md`), Dots does not auto-load `INDEX.md` or `TASKS.md` by filename. [`dots-pstack/INSTRUCTIONS.md`](dots-pstack/INSTRUCTIONS.md) stays compact (< 8 KiB) for Custom Instructions and defines when Dots loads `INDEX.md` and project `TASKS.md` explicitly, respecting Space read limits (128 blocks / 256 KiB).
 2. **Model-Routed Subagents**: Dots allows specifying available models and reasoning efforts per subagent dispatch. [`dots-pstack/INDEX.md`](dots-pstack/INDEX.md) maps roles (Clarify/Architect, Interrogate, Research, Execute/TDD, Maintain) to model tiers while bounding concurrent active workers (`<= 6`).
 3. **Single-Writer + CAS Discipline**: Dots has no cross-tool lock. Subagents stay read-only or write only to isolated files/branches; only the coordinator updates shared `TASKS.md` or handover pages using native content/version/SHA checks.
-4. **Anti-Wipe Incremental Checkpointing**: Cloud Computer workspaces and subagent trees have unspecified idle-cleanup windows. [`checkpoint.md`](dots-pstack/references/workflows/checkpoint.md) enforces incremental external persistence after every atomic step instead of waiting for manual `pause`.
+4. **Anti-Wipe Incremental Checkpointing**: Cloud Computer workspaces and subagent trees have unspecified idle-cleanup windows. [`checkpoint.md`](dots-pstack/references/workflows/checkpoint.md) requires external checkpoints at meaningful progress, definite blockers, and before pause or handoff.
 5. **Clean Core vs Personal Overrides**: The [`dots-pstack/`](dots-pstack/) core assumes only native OpenAI Dots features and optional official connectors (GitHub, Google Drive, Windows). Personal MCPs stay isolated in [`examples/local-overrides.example.md`](examples/local-overrides.example.md).
 
 ## 3-Minute Quick Start

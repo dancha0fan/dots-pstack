@@ -1,6 +1,6 @@
 # dots-pstack Index & Orchestration Map (v0.1)
 
-Welcome to `dots-pstack`. Read this map at startup, then load only the specific reference file needed for your current task.
+This is the workflow map for `dots-pstack`. Follow startup routing in [INSTRUCTIONS.md](INSTRUCTIONS.md), then load only the reference needed for the current task. The map is not a prerequisite for every short read-only answer.
 
 ## 1. Runtime & Tool Boundaries
 

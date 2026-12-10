@@ -8,9 +8,9 @@
 ## `pstack status`
 
 Strictly read-only check:
-1. Read the active project `TASKS.md` (or external handover page if no repo `TASKS.md` exists).
-2. If tracking GitHub PRs and GitHub connector is authorized, query live PR state and CI checks.
-3. Summarize what is done, what is blocked, and the single next atomic step. Never mutate files in `status`.
+1. Read the active project `TASKS.md` (or external handover page if no repo `TASKS.md` exists) if needed to identify the task. If the exact task and original session are already known, read their live state directly.
+2. If a dispatch timed out, do not treat a missing new event as proof that it never started. Reconnect once if needed and re-read the original session. Report a verified state change, or say that startup still cannot be confirmed. Never dispatch or retry an action in `status`.
+3. If tracking GitHub PRs and the connector is authorized, query live PR state and CI checks. Summarize what is done, what is blocked, and the next step if relevant. Never mutate files in `status`.
 
 ## `pstack doctor`
 
