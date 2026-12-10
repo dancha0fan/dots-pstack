@@ -2,7 +2,9 @@
 
 ## `pstack sharpen`
 
-Make the task deeper without adding scope bloat. Before rewriting the prompt, answer four questions concisely:
+If one missing choice changes what will be made, which method is allowed, or what passes acceptance, ask that one question before applying the full checklist. Once the user clarifies, follow the latest request; do not ask for discarded details or execute a request for draft text only.
+
+For a task that benefits from a full rewrite, answer four questions concisely:
 1. What would a domain specialist inspect or enforce here that the current prompt omits?
 2. What raw primary artifact (source code, schema, wire payload, git history, runtime counter) must be read instead of summaries?
 3. What deterministic validation script or test applies?

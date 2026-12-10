@@ -19,4 +19,5 @@ Save an external checkpoint when a new usable artifact, verified result, or defi
 ## 3. Cold-Start Resume (`pstack resume`)
 
 1. Read `AGENTS.md` and `TASKS.md` (or external handover page) first.
-2. Verify live repo/file state against recorded SHAs/versions before continuing—skip already-verified `[x]` steps and resume from the first unfinished step.
+2. Reconcile the original task and artifact versions with the saved checkpoint before taking action. A dispatch timeout is not proof of failure; a completed receipt is not proof the output passed. Do not re-run confirmed completed work: validate the matching result against the current request and report any mismatch before delivery. Do not substitute an older unverified draft or deliver something the user has since withheld.
+3. Skip steps whose evidence is still valid and resume at the first unfinished step.
