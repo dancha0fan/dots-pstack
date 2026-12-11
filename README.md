@@ -26,6 +26,7 @@
 | --- | --- | --- |
 | `pstack help` / `status` / `doctor` | 命令速查、只读进度查看、环境自检 | [`help-status.md`](dots-pstack/references/workflows/help-status.md) |
 | `pstack bro` / `man` / `unslop` | 大白话翻译 / 无语自省纠偏 / 清理 AI 腔调 | [`communicate.md`](dots-pstack/references/workflows/communicate.md) |
+| `等等` / `wait` · `干它` / `doit` | 先说清目标、做法、验收再等确认 / 事情讲清楚就直接开工 | [`sharpen.md`](dots-pstack/references/workflows/sharpen.md#step-back-or-start-等等--wait-干它--doit) |
 | `pstack sharpen` / `reframe` | 打磨模糊想法成可验收指令 / 术语对齐 | [`sharpen.md`](dots-pstack/references/workflows/sharpen.md) |
 | `pstack arch` / `plan` | 先定数据结构与边界，再写逻辑或路线图 | [`architect.md`](dots-pstack/references/workflows/architect.md) |
 | `pstack interrogate` / `review` | 多视角对抗式代码与方案审查（只报实证） | [`interrogate.md`](dots-pstack/references/workflows/interrogate.md) |
@@ -35,7 +36,7 @@
 
 ### 中文顺手别名
 
-支持直接语音或打字触发：`讨论一下`（`sharpen`）、`审查` / `锐评`（`interrogate`）、`影响范围`（`blast-radius`）、`说人话`（`bro`）、`跑偏了` / `无语了`（`man`）、`去味`（`unslop`）、`先定架子`（`arch`）、`先写测试`（`tdd`）、`暂停存档` / `接着干`（`pause` / `resume`）。
+支持直接语音或打字触发：`等等`（`wait`）、`干它`（`doit`）、`讨论一下`（`sharpen`）、`审查` / `锐评`（`interrogate`）、`影响范围`（`blast-radius`）、`说人话`（`bro`）、`跑偏了` / `无语了`（`man`）、`去味`（`unslop`）、`先定架子`（`arch`）、`先写测试`（`tdd`）、`暂停存档` / `接着干`（`pause` / `resume`）。
 
 ## 本地校验与验收
 

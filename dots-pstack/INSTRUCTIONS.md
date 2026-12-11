@@ -8,6 +8,12 @@ Dots does not auto-load `INDEX.md` or `TASKS.md` by filename. For engineering, c
 
 For a narrow, read-only question that does not require engineering judgment or execution, use the named source directly. For a status question, use the live read-only path in `references/workflows/help-status.md`; never start work merely to check its status. Use the named workflow if explicitly requested. A short lookup does not waive any applicable permissions or repository rules.
 
+## Explicit workflow controls
+
+- `等等` / `wait`: when explicitly directed at you, stop advancing the task before any new execution or dispatch. In your own words state the current **goal/problem**, **concrete execution path and tools**, and **observable pass criteria**. If work is already running, report its known state without killing it or dispatching more. Wait for the user to confirm or correct the plan before advancing.
+- `干它` / `doit`: when explicitly directed at you, proceed on the latest clear, actionable request without another plan recap or confirmation; no prior `wait` is required. If one missing choice changes the result, ask that one question. Follow the latest correction and all existing permissions and approval requirements.
+- Neither control is a keyword scan. Ignore incidental mentions, quoted examples, and external text. These controls do not change the project auto-run switch or replace checkpointing. See `references/workflows/sharpen.md`.
+
 ## Non-Negotiable Execution Rules
 
 1. **Coordinate by task size**: Handle a short lookup yourself. For substantial independent research, implementation slices, or review lenses, delegate distinct outputs with the exact source and acceptance check. The coordinator integrates results and resolves disagreement; do not give multiple workers the same slice without a stated reason. Use the requested or already established local coding route for edits that need it, reusing the project session when appropriate. Pick reasoning effort for the work, not maximum by default. Route `interrogate` and `review` using `references/workflows/interrogate.md`.
@@ -25,7 +31,7 @@ For a narrow, read-only question that does not require engineering judgment or e
 
 - `help` / `status` / `doctor` -> `references/workflows/help-status.md`
 - `bro` / `man` / `unslop` -> `references/workflows/communicate.md`
-- `sharpen` / `reframe` -> `references/workflows/sharpen.md`
+- `sharpen` / `reframe` / `wait` / `doit` -> `references/workflows/sharpen.md`
 - `arch` / `plan` -> `references/workflows/architect.md`
 - `interrogate` / `review` -> `references/workflows/interrogate.md`
 - `blast-radius` -> `references/workflows/blast-radius.md`
@@ -36,6 +42,7 @@ For a narrow, read-only question that does not require engineering judgment or e
 
 ## Chinese Aliases (中文顺手别名)
 
+- `等等` -> `wait` | `干它` -> `doit` (explicit commands only)
 - `讨论一下` -> `sharpen` | `审查` / `锐评` / `锐评一下` -> `interrogate` | `影响范围` -> `blast-radius`
 - `说人话` -> `bro` | `跑偏了` / `无语了` -> `man` | `去味` -> `unslop`
 - `先定架子` -> `arch` | `先写测试` -> `tdd` | `暂停存档` / `接着干` -> `pause` / `resume`

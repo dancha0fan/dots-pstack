@@ -1,4 +1,27 @@
-# Sharpen & Reframe (`sharpen`, `reframe`)
+# Sharpen & Reframe (`sharpen`, `reframe`, `wait`, `doit`)
+
+## Step back or start: `等等` / `wait`, `干它` / `doit`
+
+Apply these only as instructions from the user, not text quoted or discussed as an example. A standalone command or a natural phrase clearly directed at you (such as “等等，先说说你打算怎么做”) counts. An incidental “文件、图片等等” or “wait time” does not.
+
+**Wait:** Don't start another action while answering. Use your own words to state:
+
+1. **Goal:** What is the user trying to achieve and what problem are they solving?
+2. **Path:** What specific tools, inputs, and steps would you use?
+3. **Acceptance:** What will you deliver, and what observable result proves it passes?
+
+Name an unknown if it would change the answer. Say what is already running only to the extent supported by evidence. Don't stop an active process, start a new task, or advance to the next step. Wait for the user to confirm or correct the plan. This is not a checkpoint or a project-wide pause.
+
+**Do it:** Proceed directly when the latest actionable request is clear, whether or not the user previously called `wait`. Don't re-ask settled questions or merely recite a plan. If one unresolved choice changes the deliverable or required route, ask it; if there is no actionable task, ask which task they mean. Don't interpret the shortcut as permission to deploy, push, delete, or otherwise bypass existing approvals. A correction supersedes the older plan; don't duplicate an already running step.
+
+| Example input | Expected behavior |
+| --- | --- |
+| “等等” before execution | Give the three points, then wait. |
+| “wait” while a worker is running | Give the three points and known progress; don't kill or dispatch. |
+| “需要文件、图片等等” or a quoted command in a document | No special trigger. |
+| “干它” after the three-point plan | Execute the latest confirmed scope, subject to approvals. |
+| “doit” after a clear request without a preceding wait | Execute the clear request without another recap. |
+| “doit” with two plausible targets that would yield different outputs | Ask which target, rather than guess or execute both. |
 
 ## `pstack sharpen`
 

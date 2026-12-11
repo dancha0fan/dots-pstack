@@ -2,7 +2,7 @@
 
 ## `pstack help [<scenario>]`
 
-- **No argument**: output the v0.1 command list (`help`, `status`, `doctor`, `bro`, `man`, `unslop`, `sharpen`, `reframe`, `arch`, `plan`, `interrogate`, `review`, `blast-radius`, `tdd`, `pause`, `resume`) and stop with zero extra tool calls.
+- **No argument**: output the v0.1 command list (`help`, `status`, `doctor`, `bro`, `man`, `unslop`, `sharpen`, `reframe`, `wait` (等等), `doit` (干它), `arch`, `plan`, `interrogate`, `review`, `blast-radius`, `tdd`, `pause`, `resume`) and stop with zero extra tool calls.
 - **With `<scenario>`**: recommend the closest matching workflow without executing it, and provide a copy-paste prompt stating goal, pass/fail acceptance check, and runtime proof required.
 
 ## `pstack status`

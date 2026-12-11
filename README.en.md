@@ -26,6 +26,7 @@ Follow [`INSTALL.md`](INSTALL.md):
 | --- | --- | --- |
 | `pstack help` / `status` / `doctor` | Command list, read-only status check, environment probe | [`help-status.md`](dots-pstack/references/workflows/help-status.md) |
 | `pstack bro` / `man` / `unslop` | Plain-language restatement / speechless self-audit / prose cleanup | [`communicate.md`](dots-pstack/references/workflows/communicate.md) |
+| `wait` / `等等` · `doit` / `干它` | Restate goal, plan and acceptance; wait / Start the latest clear task | [`sharpen.md`](dots-pstack/references/workflows/sharpen.md) |
 | `pstack sharpen` / `reframe` | Deepen rough prompts / align domain terms | [`sharpen.md`](dots-pstack/references/workflows/sharpen.md) |
 | `pstack arch` / `plan` | Sketch data shapes & boundaries / multi-PR roadmaps | [`architect.md`](dots-pstack/references/workflows/architect.md) |
 | `pstack interrogate` / `review` | Multi-lens adversarial review backed by repros | [`interrogate.md`](dots-pstack/references/workflows/interrogate.md) |
